@@ -1,0 +1,44 @@
+diff --git a/chunking_strategies.ipynb b/chunking_strategies.ipynb
+--- a/chunking_strategies.ipynb
++++ b/chunking_strategies.ipynb
+@@ Chunking strategy comparison summary
+- Fixed-size chunking
++ Fixed-size chunking
++ - Simple baseline
++ - Best for quick experiments
++ - Can split sentences and paragraphs
+ 
+- Recursive character chunking
++ Recursive character chunking
++ - Best overall fit for structured PDF content
++ - Preserves headings, paragraphs, and sentence flow better
++ - Recommended settings: chunk_size=1000, overlap=200
+ 
+- Token-based chunking
++ Token-based chunking
++ - Best for aligning with LLM context windows
++ - Strong production choice for retrieval pipelines
++ - Recommended settings: chunk_size=1000, overlap=50
+ 
+- Semantic chunking
++ Semantic chunking
++ - Best meaning preservation for conversational text
++ - Most expensive strategy computationally
++ - Recommended for podcast transcript analysis on smaller windows
+ 
+@@ Final recommendations
+- PDF documents: fixed-size
++ PDF documents: recursive character chunking
++ Reason: strongest balance of structure preservation and manageable chunk counts.
+ 
+- Podcast transcripts: fixed-size
++ Podcast transcripts: semantic or token-based chunking
++ Reason: semantic for meaning, token-based for production RAG constraints.
+ 
+@@ Trade-off summary
+| Strategy | Pros | Cons | Best For |
+| --- | --- | --- | --- |
+| Fixed-size | Simple and fast | Breaks structure easily | Baselines |
+| Recursive | Structure-aware | Slightly more complex | PDFs, formatted text |
+| Token-based | Context-window aware | Less human-readable boundaries | Production RAG |
+| Semantic | Meaning-aware | Slowest and costliest | Podcasts, dialogue-heavy text |

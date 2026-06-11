@@ -1,0 +1,7 @@
+Strategy,Content,chunk_size,num_chunks,avg_length,Observations,size_score,chunk_count_score,overall_score
+Recursive,Podcast,458 chars,53,458,Better context retention,0.00733,0.104167,0.890818
+Fixed Size,PDF,1409 chars,109,1409,Broke some sentences,0.195721,0.220833,0.780462
+Token-Based,Podcast,2258 chars,8,2258,Good for retrieval,0.363906,0.010417,0.776312
+Token-Based,PDF,2250 chars,76,2250,Consistent LLM input size,0.362322,0.152083,0.734446
+Recursive,PDF,421 chars,483,421,Preserved headings,0.0,1.0,0.625
+Fixed Size,Podcast,5469 chars,3,5469,Lost conversation flow,1.0,0.0,0.525
